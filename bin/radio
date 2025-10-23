@@ -5,6 +5,10 @@ set -o pipefail
 
 if [ "$1" == lofi ]; then
   url='https://live.hunter.fm/lofi_low'
+elif [ "$1" == wuot ]; then
+  url='https://26423.live.streamtheworld.com/WUOTFM.mp3'
+elif [ "$1" == wdet ]; then
+  url='https://wdet.cdnstream1.com/4550_256.aac'
 elif [ "$1" == trance ]; then
   url='http://ubuntu.hbr1.com:19800/trance.ogg'
 elif [ "$1" == salsa ]; then

@@ -114,3 +114,9 @@ fi
 
 # add ~/bin to my path
 export PATH="$HOME/bin:$PATH"
+
+# automatically start ssh-agent if not already started
+if [ -z "$SSH_AUTH_SOCK" ] ; then
+	eval `ssh-agent -s`
+	ssh-add ~/.ssh/git
+fi
