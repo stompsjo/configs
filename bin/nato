@@ -1,0 +1,71 @@
+#!/bin/bash
+
+# Define the NATO phonetic alphabet and number dictionary using an associative array
+declare -A DICTIONARY=(
+    ["a"]="Alfa"
+    ["b"]="Bravo"
+    ["c"]="Charlie"
+    ["d"]="Delta"
+    ["e"]="Echo"
+    ["f"]="Foxtrot"
+    ["g"]="Golf"
+    ["h"]="Hotel"
+    ["i"]="India"
+    ["j"]="Juliett"
+    ["k"]="Kilo"
+    ["l"]="Lima"
+    ["m"]="Mike"
+    ["n"]="November"
+    ["o"]="Oscar"
+    ["p"]="Papa"
+    ["q"]="Quebec"
+    ["r"]="Romeo"
+    ["s"]="Sierra"
+    ["t"]="Tango"
+    ["u"]="Uniform"
+    ["v"]="Victor"
+    ["w"]="Whiskey"
+    ["x"]="X-ray"
+    ["y"]="Yankee"
+    ["z"]="Zulu"
+    ["1"]="One"
+    ["2"]="Two"
+    ["3"]="Three"
+    ["4"]="Four"
+    ["5"]="Five"
+    ["6"]="Six"
+    ["7"]="Seven"
+    ["8"]="Eight"
+    ["9"]="Nine"
+    ["0"]="Zero"
+)
+
+# Iterate over all command-line arguments (which represent the "words" from the Ruby script)
+for word in "$@"; do
+    # Convert the word to lowercase, matching the Ruby script's behavior
+    lower_word=$(echo "$word" | tr '[:upper:]' '[:lower:]')
+    
+    output_line=""
+    
+    # Loop through each character of the lowercase word
+    # This Bash construct reads a string character by character
+    for (( i=0; i<${#lower_word}; i++ )); do
+        char="${lower_word:$i:1}"
+        
+        # Check if the character exists as a key in the DICTIONARY
+        if [[ -v DICTIONARY["$char"] ]]; then
+            # If it exists, append the phonetic word to the output line, followed by a space
+            output_line+="${DICTIONARY["$char"]} "
+        else
+            # If it doesn't exist (like a space, hyphen, or punctuation), 
+            # append the character itself followed by a space
+            output_line+="$char "
+        fi
+    done
+    
+    # Print the result. The 'tr' command removes the trailing space added in the loop.
+    # The 'tr -d "\n"' is to remove the trailing newline from the echo $output_line 
+    # if it were on a separate line, but 'echo' is sufficient here to print the line.
+    # We use 'printf' instead of 'echo' with a final newline for clean output.
+    printf "%s\n" "${output_line%" "}" 
+done
